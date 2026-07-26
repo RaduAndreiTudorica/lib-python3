@@ -1,7 +1,7 @@
-From 09b17896ac450cd119401eff5c60a53fbd8abb0e Mon Sep 17 00:00:00 2001
+From c5f3bba477bd5507b7938710f146ded40f19f9e7 Mon Sep 17 00:00:00 2001
 From: Andrei Tatar <andrei@unikraft.io>
 Date: Thu, 20 Jul 2023 16:09:08 +0200
-Subject: [PATCH 4/4] Ignore failure to load python lib via ctypes
+Subject: [PATCH 4/5] Ignore failure to load python lib via ctypes
 
 Signed-off-by: Andrei Tatar <andrei@unikraft.io>
 ---
@@ -9,12 +9,12 @@ Signed-off-by: Andrei Tatar <andrei@unikraft.io>
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/Lib/ctypes/__init__.py b/Lib/ctypes/__init__.py
-index 4afa4ebd42..67f6ad4006 100644
+index 7fc1181..bf7b2bc 100644
 --- a/Lib/ctypes/__init__.py
 +++ b/Lib/ctypes/__init__.py
-@@ -461,7 +461,10 @@ def LoadLibrary(self, name):
- elif _sys.platform == "cygwin":
-     pythonapi = PyDLL("libpython%d.%d.dll" % _sys.version_info[:2])
+@@ -492,7 +492,10 @@ elif _sys.platform in ["android", "cygwin"]:
+     # These are Unix-like platforms which use a dynamically-linked libpython.
+     pythonapi = PyDLL(_sysconfig.get_config_var("LDLIBRARY"))
  else:
 -    pythonapi = PyDLL(None)
 +    try:
@@ -25,5 +25,5 @@ index 4afa4ebd42..67f6ad4006 100644
  
  if _os.name == "nt":
 -- 
-2.41.0
+2.56.1
 

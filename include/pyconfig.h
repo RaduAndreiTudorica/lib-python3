@@ -463,6 +463,47 @@
 /* Define if you have the getaddrinfo function. */
 #define HAVE_GETADDRINFO 1
 
+/* Define to 1 if you have the <netdb.h> header file. */
+#define HAVE_NETDB_H 1
+
+/* CPython 3.12+ configure checks */
+#define HAVE_SOCKET 1
+#define HAVE_ACCEPT 1
+#define HAVE_BIND 1
+#define HAVE_CONNECT 1
+#define HAVE_LISTEN 1
+#define HAVE_GETSOCKNAME 1
+#define HAVE_SETSOCKOPT 1
+#define HAVE_SHUTDOWN 1
+#define HAVE_RECVFROM 1
+#define HAVE_SENDTO 1
+#define HAVE_GETHOSTNAME 1
+#define HAVE_GETPROTOBYNAME 1
+#define HAVE_GETSERVBYNAME 1
+#define HAVE_GETSERVBYPORT 1
+#define HAVE_GETHOSTBYADDR 1
+#define HAVE_INET_NTOA 1
+#define HAVE_SOCKLEN_T 1
+#define HAVE_NETINET_IN_H 1
+#define HAVE_PIPE 1
+#define HAVE_UMASK 1
+#define HAVE_GETUID 1
+#define HAVE_GETEUID 1
+#define HAVE_GETGID 1
+#define HAVE_GETEGID 1
+#define HAVE_GETPPID 1
+#define HAVE_DUP 1
+#define HAVE_CHMOD 1
+#define HAVE_OPENDIR 1
+#define HAVE_NANOSLEEP 1
+/*UNIKRAFT*/
+/* #undef HAVE_CLOCK_NANOSLEEP */
+#define HAVE_GETRUSAGE 1
+#define HAVE_STDIO_H 1
+#define HAVE_SETJMP_H 1
+#define HAVE_CLOCK_T 1
+#define HAVE_SYSLOG_H 1
+
 /* Define this if you have flockfile(), getc_unlocked(), and funlockfile() */
 #define HAVE_GETC_UNLOCKED 1
 
@@ -482,7 +523,7 @@
 #define HAVE_GETGROUPS 1
 
 /* Define to 1 if you have the `gethostbyname' function. */
-/* #undef HAVE_GETHOSTBYNAME */
+#define HAVE_GETHOSTBYNAME 1
 
 /* Define this if you have some version of gethostbyname_r() */
 #define HAVE_GETHOSTBYNAME_R 1
